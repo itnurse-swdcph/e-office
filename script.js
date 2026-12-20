@@ -64,10 +64,14 @@ function systemApp() {
       const rows = Array.isArray(this.records) ? this.records : [];
       const units = new Set(rows.map(r => r.unit && r.unit !== '-' ? r.unit : (r.group && r.group !== '-' ? r.group : r.mission)).filter(Boolean));
       const now = new Date();
+      const monthNames = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
       const thisMonth = rows.filter(r => {
-        const raw = String(r.DocumentDate || '').trim();
-        const match = raw.match(/^(\d{4})-(\d{2})/);
-        return match && Number(match[2]) === now.getMonth() + 1 && Number(match[1]) === now.getFullYear();
+        const raw = String(r.DocumentDate || r.DateSentThai || '').trim();
+        const iso = raw.match(/^(\d{4})-(\d{2})/);
+        if (iso) return Number(iso[2]) === now.getMonth() + 1 && Number(iso[1]) === now.getFullYear();
+        const thaiMonth = monthNames.findIndex(name => raw.includes(name));
+        const year = raw.match(/(25\d{2}|20\d{2})/);
+        return thaiMonth === now.getMonth() && year && [now.getFullYear(), now.getFullYear() + 543].includes(Number(year[1]));
       }).length;
       return { uniqueUnits: units.size, thisMonth };
     },
