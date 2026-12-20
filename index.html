@@ -67,7 +67,7 @@
       <div class="sidebar-connection mx-3 mb-3">
         <div class="connection-heading"><span class="connection-indicator" :class="apiConnected ? 'is-online' : 'is-offline'"></span><span>สถานะการเชื่อมต่อ</span></div>
         <div class="connection-line"><span>Google Apps Script</span><strong x-text="apiConnected ? 'Connected' : 'Checking'"></strong></div>
-        <div class="connection-line"><span>ข้อมูลทะเบียน</span><strong x-text="records.length ? 'Loaded' : 'Waiting'"></strong></div>
+        <div class="connection-line"><span>ข้อมูลทะเบียน</span><strong x-text="apiHealth.register ? 'Loaded' : 'Waiting'"></strong></div>
         <div class="connection-updated" x-text="lastUpdated ? 'อัปเดต ' + lastUpdated : 'รอการเชื่อมต่อข้อมูล'"></div>
       </div>
     </nav>
