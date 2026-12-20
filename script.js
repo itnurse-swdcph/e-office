@@ -66,7 +66,7 @@ function systemApp() {
       const now = new Date();
       const thisMonth = rows.filter(r => {
         const raw = String(r.DocumentDate || '').trim();
-        const match = raw.match(/^(\\d{4})-(\\d{2})/);
+        const match = raw.match(/^(\d{4})-(\d{2})/);
         return match && Number(match[2]) === now.getMonth() + 1 && Number(match[1]) === now.getFullYear();
       }).length;
       return { uniqueUnits: units.size, thisMonth };
