@@ -38,28 +38,28 @@
         </div>
         
         <button type="button" @click="sidebarCollapse = !sidebarCollapse" class="btn text-white d-none d-lg-block p-0">
-          <i class="fa-solid fa-bars fa-lg"></i>
+          <i data-lucide="menu"></i>
         </button>
         
         <button type="button" @click="sidebarCollapse = !sidebarCollapse" class="btn text-white d-lg-none p-0">
-          <i class="fa-solid fa-xmark fa-xl"></i>
+          <i data-lucide="x"></i>
         </button>
       </div>
 
       <ul class="list-unstyled components mt-3 flex-grow-1">
         <li>
           <a href="#" :class="view === 'dashboard' ? 'active' : ''" @click.prevent="switchView('dashboard')">
-            <i class="fa-solid fa-chart-line me-3"></i> <span>แดชบอร์ด</span>
+            <i data-lucide="chart-no-axes-combined" class="me-3"></i> <span>แดชบอร์ด</span>
           </a>
         </li>
         <li>
           <a href="#" :class="view === 'booking' ? 'active' : ''" @click.prevent="switchView('booking')">
-            <i class="fa-solid fa-file-pen me-3"></i> <span>จองเลขเอกสาร</span>
+            <i data-lucide="file-pen-line" class="me-3"></i> <span>จองเลขเอกสาร</span>
           </a>
         </li>
         <li>
           <a href="#" :class="view === 'register' ? 'active' : ''" @click.prevent="switchView('register')">
-            <i class="fa-solid fa-book-open me-3"></i> <span>ทะเบียนหนังสือ</span>
+            <i data-lucide="book-open" class="me-3"></i> <span>ทะเบียนหนังสือ</span>
           </a>
         </li>
       </ul>
@@ -76,7 +76,7 @@
       
       <header class="top-navbar bg-white d-flex align-items-center gap-3">
         <button type="button" @click="sidebarCollapse = !sidebarCollapse" class="btn btn-outline-dark">
-          <i class="fa-solid fa-bars"></i>
+          <i data-lucide="menu"></i>
         </button>
         
         <div class="brand-text">
@@ -96,13 +96,13 @@
 
         <div x-show="view === 'dashboard'" class="fade-in">
           
-          <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4 bg-white p-3 rounded-3 shadow-sm border-start border-primary border-4 gap-3">
+          <div class="dashboard-welcome d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4 bg-white p-3 rounded-3 shadow-sm border-start border-primary border-4 gap-3">
             <div>
               <h5 class="m-0 fw-bold text-dark">ยินดีต้อนรับเข้าสู่ระบบออกเลขหนังสือราชการภายใน</h5>
               <small class="text-muted">เลือกทำรายการด่วนเพื่อล็อกคิวออกเลขหนังสือของหน่วยงานได้ทันที</small>
             </div>
             <button @click="switchView('booking')" class="btn btn-primary px-4 py-2 fw-bold text-white shadow-sm flex-shrink-0">
-              <i class="fa-solid fa-bolt me-2"></i>จองด่วน
+              <i data-lucide="zap" class="me-2"></i>จองด่วน
             </button>
           </div>
 
@@ -148,7 +148,7 @@
 
           <section class="dashboard-recent-card">
             <div class="d-flex justify-content-between align-items-center mb-3">
-              <h5 class="fw-bold m-0"><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>รายการจองล่าสุด</h5>
+              <h5 class="fw-bold m-0"><i data-lucide="history" class="text-primary me-2"></i>รายการจองล่าสุด</h5>
               <button @click="switchView('register')" class="btn btn-sm btn-outline-primary px-3">ดูทะเบียนทั้งหมด</button>
             </div>
             
@@ -197,9 +197,9 @@
                 จากทั้งหมด <span class="fw-bold" x-text="filteredRecords.length"></span> รายการ
               </div>
               <div class="btn-group shadow-sm">
-                <button class="btn btn-sm btn-outline-primary" @click="prevPage()" :disabled="currentPage === 1"><i class="fa-solid fa-angle-left me-1"></i> ก่อนหน้า</button>
+                <button class="btn btn-sm btn-outline-primary" @click="prevPage()" :disabled="currentPage === 1"><i data-lucide="chevron-left" class="me-1"></i> ก่อนหน้า</button>
                 <button class="btn btn-sm btn-primary" disabled><span class="fw-bold" x-text="currentPage + ' / ' + totalPages"></span></button>
-                <button class="btn btn-sm btn-outline-primary" @click="nextPage()" :disabled="currentPage === totalPages || totalPages === 0">ถัดไป <i class="fa-solid fa-angle-right ms-1"></i></button>
+                <button class="btn btn-sm btn-outline-primary" @click="nextPage()" :disabled="currentPage === totalPages || totalPages === 0">ถัดไป <i data-lucide="chevron-right" class="ms-1"></i></button>
               </div>
             </div>
           </section>
@@ -265,10 +265,10 @@
                       
                       <div class="form-text mt-1" style="font-size: 0.85rem;">
                         <span x-show="!form.documentDate" class="text-danger">
-                          <i class="fa-solid fa-circle-exclamation"></i> กรุณากดเลือกจากไอคอนปฏิทินเท่านั้น
+                          <i data-lucide="circle-alert"></i> กรุณากดเลือกจากไอคอนปฏิทินเท่านั้น
                         </span>
                         <span x-show="form.documentDate" class="text-success">
-                          <i class="fa-solid fa-calendar-check"></i> วันที่เลือก: 
+                          <i data-lucide="calendar-check"></i> วันที่เลือก: 
                           <strong x-text="formatThaiDateFull(form.documentDate)"></strong>
                         </span>
                       </div>
@@ -295,7 +295,7 @@
                   </div>
 
                   <div class="col-12 mt-4">
-                    <button type="submit" class="btn btn-primary btn-submit w-100 py-2.5 fs-5"><i class="fa-solid fa-paper-plane me-2"></i>ตรวจสอบและส่งจองเลข</button>
+                    <button type="submit" class="btn btn-primary btn-submit w-100 py-2.5 fs-5"><i data-lucide="send" class="me-2"></i>ตรวจสอบและส่งจองเลข</button>
                   </div>
                 </div>
               </form>
@@ -305,10 +305,10 @@
 
         <div x-show="view === 'register'" class="fade-in">
           <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-2">
-            <h3 class="fw-bold text-dark m-0"><i class="fa-solid fa-table-list text-primary me-2"></i>ทะเบียนสารบรรณอิเล็กทรอนิกส์</h3>
+            <h3 class="fw-bold text-dark m-0"><i data-lucide="table" class="text-primary me-2"></i>ทะเบียนสารบรรณอิเล็กทรอนิกส์</h3>
             <div class="d-flex gap-2 w-100 w-md-auto">
-              <button @click="exportExcel" class="btn btn-success text-white px-3 btn-action-top"><i class="fa-solid fa-file-excel me-1"></i> Excel</button>
-              <button @click="exportPDF" class="btn btn-danger px-3 btn-action-top"><i class="fa-solid fa-file-pdf me-1"></i> Print / PDF</button>
+              <button @click="exportExcel" class="btn btn-success text-white px-3 btn-action-top"><i data-lucide="file-spreadsheet" class="me-1"></i> Excel</button>
+              <button @click="exportPDF" class="btn btn-danger px-3 btn-action-top"><i data-lucide="file-pdf" class="me-1"></i> Print / PDF</button>
             </div>
           </div>
 
@@ -372,9 +372,9 @@
               จากทั้งหมด <span class="fw-bold" x-text="filteredRecords.length"></span> รายการ
             </div>
             <div class="btn-group shadow-sm">
-              <button class="btn btn-outline-primary" @click="prevPage()" :disabled="currentPage === 1"><i class="fa-solid fa-angle-left me-1"></i> ก่อนหน้า</button>
+              <button class="btn btn-outline-primary" @click="prevPage()" :disabled="currentPage === 1"><i data-lucide="chevron-left" class="me-1"></i> ก่อนหน้า</button>
               <button class="btn btn-primary" disabled><span class="fw-bold" x-text="currentPage + ' / ' + totalPages"></span></button>
-              <button class="btn btn-outline-primary" @click="nextPage()" :disabled="currentPage === totalPages || totalPages === 0">ถัดไป <i class="fa-solid fa-angle-right ms-1"></i></button>
+              <button class="btn btn-outline-primary" @click="nextPage()" :disabled="currentPage === totalPages || totalPages === 0">ถัดไป <i data-lucide="chevron-right" class="ms-1"></i></button>
             </div>
           </div>
 
