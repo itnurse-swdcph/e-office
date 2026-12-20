@@ -4,99 +4,20 @@
   <meta charset="UTF-8">
   <title>ระบบออกเลขหนังสือราชการภายใน โรงพยาบาลสมเด็จพระยุพราชสว่างแดนดิน</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1e3a8a">
+  <meta name="theme-color" content="#1D4ED8">
   <link rel="manifest" href="manifest.json">
   
   <link rel="icon" type="image/png" href="icon.png">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="style.css">
 
-  <style>
-    body {
-      font-family: 'IBM Plex Sans Thai', sans-serif;
-      background-color: #f8fafc;
-      overflow-x: hidden;
-    }
-    .wrapper {
-      display: flex;
-      width: 100%;
-      align-items: stretch;
-      min-height: 100vh;
-    }
-    #sidebar {
-      min-width: 260px;
-      max-width: 260px;
-      background: #0f172a;
-      color: #fff;
-      transition: all 0.3s ease;
-      z-index: 999;
-      display: flex;
-      flex-direction: column;
-    }
-    #sidebar.active {
-      margin-left: -260px;
-    }
-    #sidebar ul li a {
-      padding: 14px 18px;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      color: #94a3b8;
-      text-decoration: none;
-      border-radius: 8px;
-      margin: 4px 8px;
-      transition: all 0.2s;
-    }
-    #sidebar ul li a:hover, #sidebar ul li a.active {
-      color: #fff;
-      background: #1e3a8a;
-    }
-    #content {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      width: 100%;
-      transition: all 0.3s;
-    }
-    .top-navbar {
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .brand-title {
-      font-size: 1.4rem;
-      line-height: 1.2;
-    }
-    .brand-subtitle {
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-    .metric-card {
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-      transition: transform 0.2s;
-    }
-    .metric-card:hover {
-      transform: translateY(-2px);
-    }
-    @media (max-width: 992px) {
-      #sidebar {
-        margin-left: -260px;
-        position: fixed;
-        height: 100vh;
-      }
-      #sidebar.active {
-        margin-left: 0;
-      }
-      #content {
-        width: 100% !important;
-      }
-    }
-  </style>
+
 </head>
 <body x-data="systemApp()" x-init="init()" x-cloak>
 
@@ -109,7 +30,7 @@
 
   <div class="wrapper">
     
-    <nav id="sidebar" :class="sidebarCollapse ? 'active' : ''">
+    <nav id="sidebar" :class="sidebarCollapse ? 'active' : ''" aria-label="เมนูหลัก">
       <div class="sidebar-header d-flex align-items-center justify-content-between p-3 border-bottom border-secondary">
         <div class="d-flex align-items-center">
           <img src="nurselogo.png" alt="Logo" class="logo-nav me-2" style="height: 35px;">
@@ -117,38 +38,45 @@
         </div>
         
         <button type="button" @click="sidebarCollapse = !sidebarCollapse" class="btn text-white d-none d-lg-block p-0">
-          <i class="fa-solid fa-bars fa-lg"></i>
+          <i data-lucide="menu"></i>
         </button>
         
         <button type="button" @click="sidebarCollapse = !sidebarCollapse" class="btn text-white d-lg-none p-0">
-          <i class="fa-solid fa-xmark fa-xl"></i>
+          <i data-lucide="x"></i>
         </button>
       </div>
 
       <ul class="list-unstyled components mt-3 flex-grow-1">
         <li>
           <a href="#" :class="view === 'dashboard' ? 'active' : ''" @click.prevent="switchView('dashboard')">
-            <i class="fa-solid fa-chart-line me-3"></i> <span>แดชบอร์ด</span>
+            <i data-lucide="chart-no-axes-combined" class="me-3"></i> <span>แดชบอร์ด</span>
           </a>
         </li>
         <li>
           <a href="#" :class="view === 'booking' ? 'active' : ''" @click.prevent="switchView('booking')">
-            <i class="fa-solid fa-file-pen me-3"></i> <span>จองเลขเอกสาร</span>
+            <i data-lucide="file-pen-line" class="me-3"></i> <span>จองเลขเอกสาร</span>
           </a>
         </li>
         <li>
           <a href="#" :class="view === 'register' ? 'active' : ''" @click.prevent="switchView('register')">
-            <i class="fa-solid fa-book-open me-3"></i> <span>ทะเบียนหนังสือ</span>
+            <i data-lucide="book-open" class="me-3"></i> <span>ทะเบียนหนังสือ</span>
           </a>
         </li>
       </ul>
+
+      <div class="sidebar-connection mx-3 mb-3">
+        <div class="connection-heading"><span class="connection-indicator" :class="apiConnected ? 'is-online' : 'is-offline'"></span><span>สถานะการเชื่อมต่อ</span></div>
+        <div class="connection-line"><span>Google Apps Script</span><strong x-text="apiConnected ? 'Connected' : 'Checking'"></strong></div>
+        <div class="connection-line"><span>ข้อมูลทะเบียน</span><strong x-text="apiHealth.register ? 'Loaded' : 'Waiting'"></strong></div>
+        <div class="connection-updated" x-text="lastUpdated ? 'อัปเดต ' + lastUpdated : 'รอการเชื่อมต่อข้อมูล'"></div>
+      </div>
     </nav>
 
     <div id="content">
       
-      <header class="top-navbar bg-white p-3 shadow-sm d-flex align-items-center gap-3">
+      <header class="top-navbar bg-white d-flex align-items-center gap-3">
         <button type="button" @click="sidebarCollapse = !sidebarCollapse" class="btn btn-outline-dark">
-          <i class="fa-solid fa-bars"></i>
+          <i data-lucide="menu"></i>
         </button>
         
         <div class="brand-text">
@@ -157,55 +85,70 @@
             โรงพยาบาลสมเด็จพระยุพราชสว่างแดนดิน
           </p>
         </div>
+
+        <div class="header-tools ms-auto">
+          <div class="clock-block"><span class="clock-label">เวลาประเทศไทย</span><strong class="clock-value" x-text="currentTime">--:--:--</strong><span class="clock-date" x-text="currentDate"></span></div>
+          <div class="api-status-pill" :class="apiConnected ? 'connected' : 'disconnected'"><span class="status-dot"></span><span x-text="apiConnected ? 'API Connected' : 'กำลังเชื่อมต่อ'"></span></div>
+        </div>
       </header>
 
       <div class="container-fluid p-4 container-main">
 
         <div x-show="view === 'dashboard'" class="fade-in">
           
-          <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4 bg-white p-3 rounded-3 shadow-sm border-start border-primary border-4 gap-3">
+          <div class="dashboard-welcome d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4 bg-white p-3 rounded-3 shadow-sm border-start border-primary border-4 gap-3">
             <div>
               <h5 class="m-0 fw-bold text-dark">ยินดีต้อนรับเข้าสู่ระบบออกเลขหนังสือราชการภายใน</h5>
               <small class="text-muted">เลือกทำรายการด่วนเพื่อล็อกคิวออกเลขหนังสือของหน่วยงานได้ทันที</small>
             </div>
             <button @click="switchView('booking')" class="btn btn-primary px-4 py-2 fw-bold text-white shadow-sm flex-shrink-0">
-              <i class="fa-solid fa-bolt me-2"></i>จองด่วน
+              <i data-lucide="zap" class="me-2"></i>จองด่วน
             </button>
           </div>
 
-          <div class="row g-4 mb-4">
-            <div class="col-md-6">
-              <div class="metric-card bg-primary p-4 text-center h-100 shadow-sm border-0 d-flex flex-column justify-content-center">
-                <div class="mb-3">
-                  <span class="d-inline-flex align-items-center justify-content-center bg-white text-primary rounded-circle" style="width: 65px; height: 65px;">
-                    <i class="fa-solid fa-layer-group fa-2xl"></i>
-                  </span>
+          <section class="dashboard-kpi-grid mb-4" aria-label="ตัวชี้วัดภาพรวม">
+            <article class="dashboard-kpi">
+              <div class="kpi-topline"><span class="kpi-label">เลขจองทั้งหมดในระบบ</span><span class="kpi-icon blue"><i data-lucide="layers"></i></span></div>
+              <div class="kpi-value" x-text="stats.totalBooks" >0</div>
+              <div class="kpi-foot"><span class="kpi-foot-label">จำนวนสะสมจากฐานข้อมูล</span><span class="kpi-tag info">TOTAL</span></div>
+            </article>
+            <article class="dashboard-kpi">
+              <div class="kpi-topline"><span class="kpi-label">รายการในทะเบียน</span><span class="kpi-icon sky"><i data-lucide="book-open-check"></i></span></div>
+              <div class="kpi-value" x-text="records.length">0</div>
+              <div class="kpi-foot"><span class="kpi-foot-label">รายการที่โหลดจากระบบ</span><span class="kpi-tag neutral">RECORDS</span></div>
+            </article>
+            <article class="dashboard-kpi">
+              <div class="kpi-topline"><span class="kpi-label">หน่วยงานที่มีรายการจอง</span><span class="kpi-icon violet"><i data-lucide="building-2"></i></span></div>
+              <div class="kpi-value" x-text="dashboardMetrics.uniqueUnits">0</div>
+              <div class="kpi-foot"><span class="kpi-foot-label">นับจากข้อมูลทะเบียนที่โหลด</span><span class="kpi-tag info">UNITS</span></div>
+            </article>
+            <article class="dashboard-kpi">
+              <div class="kpi-topline"><span class="kpi-label">รายการจองเดือนนี้</span><span class="kpi-icon emerald"><i data-lucide="calendar-days"></i></span></div>
+              <div class="kpi-value" x-text="dashboardMetrics.thisMonth">0</div>
+              <div class="kpi-foot"><span class="kpi-foot-label">อ้างอิงวันที่ในเอกสาร</span><span class="kpi-tag success">THIS MONTH</span></div>
+            </article>
+          </section>
+
+          <section class="dashboard-ranking-card mb-4">
+            <div class="section-heading">
+              <div class="section-title-wrap"><span class="section-icon"><i data-lucide="award"></i></span><div><h3>5 อันดับหน่วยงานจองสูงสุด</h3><p>จัดอันดับจากสถิติที่ระบบส่งกลับมา</p></div></div>
+              <span class="section-eyebrow">TOP REQUESTERS</span>
+            </div>
+            <div class="ranking-list">
+              <template x-for="(user, i) in stats.topRequesters" :key="user.name">
+                <div class="ranking-item">
+                  <span class="ranking-index" x-text="String(i + 1).padStart(2, '0')"></span>
+                  <span class="ranking-name" x-text="user.name"></span>
+                  <span class="ranking-count"><strong x-text="user.count"></strong><small>ครั้ง</small></span>
                 </div>
-                <div class="text-white-50 fw-medium fs-5">จำนวนเลขจองทั้งหมดในระบบ</div>
-                <h1 class="fw-bold text-white mt-2 mb-0" style="font-size: 4rem;" x-text="stats.totalBooks">0</h1>
-              </div>
+              </template>
+              <div class="ranking-empty" x-show="!stats.topRequesters || stats.topRequesters.length === 0">ยังไม่มีข้อมูลการจัดอันดับ</div>
             </div>
+          </section>
 
-            <div class="col-md-6">
-              <div class="metric-card bg-white p-4 h-100 shadow-sm border-0">
-                <h5 class="fw-bold mb-3 border-bottom pb-2 text-dark">
-                  <i class="fa-solid fa-medal text-danger me-2"></i>5 อันดับหน่วยงานจองสูงสุด
-                </h5>
-                <ul class="list-group list-group-flush mt-2">
-                  <template x-for="(user, i) in stats.topRequesters">
-                    <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2.5">
-                      <span class="fs-6" x-text="(i+1) + '. ' + user.name"></span>
-                      <span class="badge bg-primary rounded-pill px-3 py-2 fs-6" x-text="user.count + ' ครั้ง'"></span>
-                    </li>
-                  </template>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="metric-card bg-white p-4 shadow-sm border-0">
+          <section class="dashboard-recent-card">
             <div class="d-flex justify-content-between align-items-center mb-3">
-              <h5 class="fw-bold m-0"><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>รายการจองล่าสุด</h5>
+              <h5 class="fw-bold m-0"><i data-lucide="history" class="text-primary me-2"></i>รายการจองล่าสุด</h5>
               <button @click="switchView('register')" class="btn btn-sm btn-outline-primary px-3">ดูทะเบียนทั้งหมด</button>
             </div>
             
@@ -254,12 +197,12 @@
                 จากทั้งหมด <span class="fw-bold" x-text="filteredRecords.length"></span> รายการ
               </div>
               <div class="btn-group shadow-sm">
-                <button class="btn btn-sm btn-outline-primary" @click="prevPage()" :disabled="currentPage === 1"><i class="fa-solid fa-angle-left me-1"></i> ก่อนหน้า</button>
+                <button class="btn btn-sm btn-outline-primary" @click="prevPage()" :disabled="currentPage === 1"><i data-lucide="chevron-left" class="me-1"></i> ก่อนหน้า</button>
                 <button class="btn btn-sm btn-primary" disabled><span class="fw-bold" x-text="currentPage + ' / ' + totalPages"></span></button>
-                <button class="btn btn-sm btn-outline-primary" @click="nextPage()" :disabled="currentPage === totalPages || totalPages === 0">ถัดไป <i class="fa-solid fa-angle-right ms-1"></i></button>
+                <button class="btn btn-sm btn-outline-primary" @click="nextPage()" :disabled="currentPage === totalPages || totalPages === 0">ถัดไป <i data-lucide="chevron-right" class="ms-1"></i></button>
               </div>
             </div>
-          </div>
+          </section>
 
         </div>
 
@@ -322,10 +265,10 @@
                       
                       <div class="form-text mt-1" style="font-size: 0.85rem;">
                         <span x-show="!form.documentDate" class="text-danger">
-                          <i class="fa-solid fa-circle-exclamation"></i> กรุณากดเลือกจากไอคอนปฏิทินเท่านั้น
+                          <i data-lucide="circle-alert"></i> กรุณากดเลือกจากไอคอนปฏิทินเท่านั้น
                         </span>
                         <span x-show="form.documentDate" class="text-success">
-                          <i class="fa-solid fa-calendar-check"></i> วันที่เลือก: 
+                          <i data-lucide="calendar-check"></i> วันที่เลือก: 
                           <strong x-text="formatThaiDateFull(form.documentDate)"></strong>
                         </span>
                       </div>
@@ -352,7 +295,7 @@
                   </div>
 
                   <div class="col-12 mt-4">
-                    <button type="submit" class="btn btn-primary btn-submit w-100 py-2.5 fs-5"><i class="fa-solid fa-paper-plane me-2"></i>ตรวจสอบและส่งจองเลข</button>
+                    <button type="submit" class="btn btn-primary btn-submit w-100 py-2.5 fs-5"><i data-lucide="send" class="me-2"></i>ตรวจสอบและส่งจองเลข</button>
                   </div>
                 </div>
               </form>
@@ -362,10 +305,10 @@
 
         <div x-show="view === 'register'" class="fade-in">
           <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-2">
-            <h3 class="fw-bold text-dark m-0"><i class="fa-solid fa-table-list text-primary me-2"></i>ทะเบียนสารบรรณอิเล็กทรอนิกส์</h3>
+            <h3 class="fw-bold text-dark m-0"><i data-lucide="table" class="text-primary me-2"></i>ทะเบียนสารบรรณอิเล็กทรอนิกส์</h3>
             <div class="d-flex gap-2 w-100 w-md-auto">
-              <button @click="exportExcel" class="btn btn-success text-white px-3 btn-action-top"><i class="fa-solid fa-file-excel me-1"></i> Excel</button>
-              <button @click="exportPDF" class="btn btn-danger px-3 btn-action-top"><i class="fa-solid fa-file-pdf me-1"></i> Print / PDF</button>
+              <button @click="exportExcel" class="btn btn-success text-white px-3 btn-action-top"><i data-lucide="file-spreadsheet" class="me-1"></i> Excel</button>
+              <button @click="exportPDF" class="btn btn-danger px-3 btn-action-top"><i data-lucide="file-pdf" class="me-1"></i> Print / PDF</button>
             </div>
           </div>
 
@@ -429,9 +372,9 @@
               จากทั้งหมด <span class="fw-bold" x-text="filteredRecords.length"></span> รายการ
             </div>
             <div class="btn-group shadow-sm">
-              <button class="btn btn-outline-primary" @click="prevPage()" :disabled="currentPage === 1"><i class="fa-solid fa-angle-left me-1"></i> ก่อนหน้า</button>
+              <button class="btn btn-outline-primary" @click="prevPage()" :disabled="currentPage === 1"><i data-lucide="chevron-left" class="me-1"></i> ก่อนหน้า</button>
               <button class="btn btn-primary" disabled><span class="fw-bold" x-text="currentPage + ' / ' + totalPages"></span></button>
-              <button class="btn btn-outline-primary" @click="nextPage()" :disabled="currentPage === totalPages || totalPages === 0">ถัดไป <i class="fa-solid fa-angle-right ms-1"></i></button>
+              <button class="btn btn-outline-primary" @click="nextPage()" :disabled="currentPage === totalPages || totalPages === 0">ถัดไป <i data-lucide="chevron-right" class="ms-1"></i></button>
             </div>
           </div>
 
@@ -439,7 +382,7 @@
 
       </div>
 
-      <footer class="bg-dark text-white-50 text-center py-3 mt-auto border-top border-secondary" style="font-size: 0.85rem;">
+      <footer class="app-footer text-center py-3 mt-auto">
         <div class="container">
           &copy; 2026 Developed By Natnarinthorn | Nursing Informatics System
         </div>
@@ -453,5 +396,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <script src="script.js"></script>
+  <script>window.addEventListener('DOMContentLoaded', () => { if (window.lucide) window.lucide.createIcons({ attrs: { 'stroke-width': 1.75 } }); });</script>
 </body>
 </html>

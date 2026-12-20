@@ -6,7 +6,12 @@ function systemApp() {
   return {
     view: 'dashboard',
     loading: true,
-    sidebarCollapse: false, 
+    sidebarCollapse: false,
+    currentTime: '--:--:--',
+    currentDate: '',
+    lastUpdated: '',
+    clockTimer: null,
+    apiHealth: { meta: false, dashboard: false, register: false },
     thaiDateNow: '',
     searchQuery: '',
     filterUnit: '',
@@ -26,6 +31,8 @@ function systemApp() {
 
     async init() {
       this.generateThaiDate();
+      this.updateClock();
+      this.clockTimer = setInterval(() => this.updateClock(), 1000);
       await this.loadMeta();
       await this.loadRegister(); // ดึงประวัติมาเลยเพื่อให้แดชบอร์ดโชว์ได้
       await this.loadDashboard();
@@ -34,6 +41,39 @@ function systemApp() {
       // ดักจับเวลาพิมพ์ค้นหา ให้กลับไปหน้า 1
       this.$watch('searchQuery', () => { this.currentPage = 1; });
       this.$watch('filterUnit', () => { this.currentPage = 1; });
+    },
+
+    updateClock() {
+      const now = new Date();
+      this.currentTime = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Bangkok' }).format(now);
+      this.currentDate = new Intl.DateTimeFormat('th-TH', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Bangkok' }).format(now);
+    },
+
+    markDataLoaded(section, success) {
+      this.apiHealth[section] = Boolean(success);
+      if (success) {
+        this.lastUpdated = new Intl.DateTimeFormat('th-TH', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }).format(new Date());
+      }
+    },
+
+    get apiConnected() {
+      return Object.values(this.apiHealth).every(Boolean);
+    },
+
+    get dashboardMetrics() {
+      const rows = Array.isArray(this.records) ? this.records : [];
+      const units = new Set(rows.map(r => r.unit && r.unit !== '-' ? r.unit : (r.group && r.group !== '-' ? r.group : r.mission)).filter(Boolean));
+      const now = new Date();
+      const monthNames = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+      const thisMonth = rows.filter(r => {
+        const raw = String(r.DocumentDate || r.DateSentThai || '').trim();
+        const iso = raw.match(/^(\d{4})-(\d{2})/);
+        if (iso) return Number(iso[2]) === now.getMonth() + 1 && Number(iso[1]) === now.getFullYear();
+        const thaiMonth = monthNames.findIndex(name => raw.includes(name));
+        const year = raw.match(/(25\d{2}|20\d{2})/);
+        return thaiMonth === now.getMonth() && year && [now.getFullYear(), now.getFullYear() + 543].includes(Number(year[1]));
+      }).length;
+      return { uniqueUnits: units.size, thisMonth };
     },
 
     formatThaiDate(dateInput) {
@@ -129,24 +169,27 @@ function systemApp() {
       try {
         const response = await fetch(`${API_ENDPOINT}?action=getMeta`);
         const json = await response.json();
-        if(json.success) this.meta = json.data;
-      } catch (err) { console.error(err); }
+        if(json.success) { this.meta = json.data; this.markDataLoaded('meta', true); }
+        else this.markDataLoaded('meta', false);
+      } catch (err) { this.markDataLoaded('meta', false); console.error(err); }
     },
 
     async loadDashboard() {
       try {
         const response = await fetch(`${API_ENDPOINT}?action=getDashboard`);
         const json = await response.json();
-        if(json.success) this.stats = json.data;
-      } catch (err) { console.error(err); }
+        if(json.success) { this.stats = json.data; this.markDataLoaded('dashboard', true); }
+        else this.markDataLoaded('dashboard', false);
+      } catch (err) { this.markDataLoaded('dashboard', false); console.error(err); }
     },
 
     async loadRegister() {
       try {
         const response = await fetch(`${API_ENDPOINT}?action=getRegister`);
         const json = await response.json();
-        if(json.success) this.records = json.data;
-      } catch (err) { console.error(err); }
+        if(json.success) { this.records = json.data; this.markDataLoaded('register', true); }
+        else this.markDataLoaded('register', false);
+      } catch (err) { this.markDataLoaded('register', false); console.error(err); }
     },
 
     handleMissionChange() {
